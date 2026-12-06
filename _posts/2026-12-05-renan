@@ -1,0 +1,207 @@
+# Sistema Vestível de Monitoramento e Avaliação de Risco para Bombeiros
+
+O projeto **Sistema Vestível de Monitoramento e Avaliação de Risco para Bombeiros** consiste no desenvolvimento conceitual de uma solução tecnológica destinada a auxiliar na segurança dos profissionais durante operações de combate a incêndios e outras situações de emergência. A proposta surgiu da identificação de uma dificuldade importante nesse tipo de operação: o comandante precisa tomar decisões em ambientes dinâmicos e potencialmente perigosos, mas nem sempre dispõe de informações suficientes e atualizadas sobre as condições ambientais, fisiológicas e operacionais de cada integrante da equipe.
+
+Embora existam equipamentos capazes de realizar medições específicas, como detectores de gases, sensores de frequência cardíaca, sistemas de alarme de imobilidade e indicadores de pressão dos cilindros de ar respirável, essas informações geralmente estão distribuídas entre diferentes dispositivos. A proposta do projeto é investigar a integração dessas tecnologias em um sistema vestível, capaz de reunir informações relevantes e transmiti-las a uma central de monitoramento, oferecendo ao comandante uma visão mais abrangente das condições de sua equipe. A ideia central não é necessariamente criar sensores inéditos, mas desenvolver uma solução que integre recursos existentes de maneira coordenada, transformando dados isolados em informações úteis para a avaliação de riscos.
+
+O sistema está estruturado em três vertentes principais: **monitoramento pessoal, monitoramento ambiental e comunicação**. Essas três áreas trabalham de forma complementar, permitindo que o dispositivo acompanhe tanto as condições do bombeiro quanto as características do ambiente em que ele está atuando, além de transmitir essas informações para os demais integrantes da operação e, principalmente, para o posto de comando. A integração dessas vertentes é o principal fundamento do projeto, pois uma alteração fisiológica isolada pode não representar necessariamente uma situação de emergência, assim como uma temperatura ambiental elevada não permite, por si só, determinar o estado de saúde de um profissional. Entretanto, quando diferentes indicadores são analisados em conjunto e ao longo do tempo, torna-se possível identificar situações que merecem atenção e auxiliar na tomada de decisões.
+
+## 1. Monitoramento pessoal
+
+No eixo de monitoramento pessoal, o bracelete deverá coletar informações relacionadas às condições fisiológicas e à movimentação do bombeiro. Entre os parâmetros estudados estão a frequência cardíaca, a saturação periférica de oxigênio, a temperatura da pele e os dados de movimento.
+
+Para a frequência cardíaca e a estimativa de SpO₂, está sendo considerada a utilização de sensores ópticos, como o **MAX30101**, que permitem realizar medições sem a necessidade de perfurar a pele. Esse tipo de sensor utiliza emissores de luz e fotodetectores para analisar alterações na luz refletida ou transmitida pelos tecidos. Apesar de sua praticidade, sua utilização em operações de combate a incêndios exige atenção especial, uma vez que movimentos intensos, vibrações, posicionamento inadequado e dificuldades de contato com a pele podem comprometer a qualidade das medições.
+
+Além disso, a SpO₂ não deve ser utilizada isoladamente para identificar intoxicação por monóxido de carbono, pois os oxímetros convencionais podem apresentar leituras aparentemente normais mesmo na presença de carboxiemoglobina. Portanto, esses dados devem ser interpretados considerando suas limitações e, sempre que possível, em conjunto com outros indicadores.
+
+Outro parâmetro investigado é a temperatura corporal. Para essa finalidade, foi considerado o sensor **MAX30205**, que permite medir a temperatura de contato, especialmente da superfície da pele. É importante diferenciar essa medição da temperatura central do organismo, pois a temperatura da pele não representa diretamente a temperatura interna do corpo. A estimativa de temperatura central exigiria métodos adicionais, modelos matemáticos e validação experimental.
+
+A combinação entre temperatura, frequência cardíaca e movimentação poderá contribuir para identificar tendências relacionadas ao esforço físico e ao estresse térmico, mas não deverá ser interpretada como diagnóstico médico.
+
+O sistema também deverá utilizar uma unidade de medição inercial, conhecida como **IMU**, composta por acelerômetro e giroscópio. Componentes como o **MPU-6500** ou o **ICM-42688-P** podem ser investigados para identificar padrões de movimento, quedas, períodos prolongados de imobilidade e mudanças bruscas na atividade do profissional. Essas informações são especialmente relevantes em situações nas quais um bombeiro pode sofrer uma queda, perder a consciência ou ficar preso em determinada região da ocorrência.
+
+Entretanto, a identificação de uma queda ou imobilidade não deve depender exclusivamente de um único sensor, sendo necessário desenvolver algoritmos capazes de analisar diferentes padrões de movimento e reduzir a ocorrência de falsos alarmes.
+
+## 2. Monitoramento ambiental
+
+O monitoramento ambiental, por sua vez, busca analisar as condições do espaço em que o bombeiro está trabalhando. A proposta prevê a investigação de sensores capazes de medir a temperatura do ar e identificar a concentração de gases presentes na atmosfera. Entre os gases inicialmente considerados estão o oxigênio (O₂) e o dióxido de carbono (CO₂).
+
+A concentração de oxigênio é um indicador importante da composição atmosférica, enquanto o dióxido de carbono pode fornecer informações sobre alterações na qualidade do ar. Para a medição de CO₂, foi estudado o sensor **SCD41**, da Sensirion, que utiliza tecnologia fotoacústica e possui faixa de medição especificada de até 40.000 ppm, com limite de operação térmica de 60 °C.
+
+Para a medição de oxigênio, foram consideradas células eletroquímicas, que apresentam limitações relacionadas à temperatura, à vida útil e às condições de exposição. Essas características demonstram que a escolha dos sensores não pode considerar apenas seu tamanho, preço ou precisão nominal, mas também as condições reais às quais estarão submetidos.
+
+A medição da temperatura ambiental apresenta um desafio semelhante. Sensores integrados a componentes eletrônicos convencionais podem não suportar as temperaturas encontradas em determinados cenários de incêndio. Por esse motivo, foi considerada a utilização de um **termopar tipo K**, instalado em uma região específica do dispositivo e separado termicamente da eletrônica principal. A proposta é manter os circuitos mais sensíveis protegidos, enquanto os elementos responsáveis pela medição ambiental ficam posicionados de maneira a entrar em contato com o ar externo.
+
+Também está prevista a investigação de sensores para monóxido de carbono (CO) e gases inflamáveis, por meio da medição do limite inferior de explosividade (LEL). Essa ampliação é importante porque a medição de O₂ e CO₂, embora relevante, não contempla todos os riscos atmosféricos presentes em incêndios. O monóxido de carbono, por exemplo, representa um risco significativo de intoxicação e não pode ser adequadamente identificado apenas pela leitura convencional de SpO₂. Dessa maneira, a seleção definitiva dos gases monitorados deverá considerar as necessidades operacionais e as recomendações de profissionais especializados.
+
+## 3. Monitoramento do equipamento de proteção respiratória
+
+Uma terceira possibilidade de monitoramento está relacionada ao equipamento de proteção respiratória, especialmente ao nível de ar disponível no cilindro do equipamento de respiração autônoma, conhecido como **EPR ou SCBA**. A intenção é que o sistema consiga receber informações sobre a pressão do cilindro e, quando possível, estimar a autonomia restante do suprimento de ar. Isso permitiria ao comandante acompanhar a evolução do consumo e identificar profissionais que estejam se aproximando de uma condição que exija atenção ou retirada da área.
+
+Entretanto, muitos equipamentos respiratórios modernos já possuem sistemas próprios de monitoramento de pressão e alarmes de segurança. Por isso, a alternativa preferencial é investigar a possibilidade de integração com as interfaces de comunicação disponibilizadas pelos fabricantes, desde que exista autorização e documentação técnica adequada.
+
+A instalação de sensores diretamente no circuito de alta pressão do equipamento não deve ser realizada sem orientação do fabricante e da corporação, pois poderia comprometer um equipamento essencial à preservação da vida.
+
+## 4. Comunicação e arquitetura eletrônica
+
+A comunicação representa a terceira vertente do projeto e é responsável por conectar os dispositivos vestíveis ao sistema de monitoramento central. A proposta inicial considera a utilização de um microcontrolador **ESP32-S3** como unidade principal de processamento do bracelete. Esse componente deverá realizar a leitura dos sensores, organizar as informações, executar verificações básicas e controlar a transmissão dos dados.
+
+Para a comunicação entre os dispositivos, está sendo estudada a tecnologia **LoRa**, que permite transmitir pequenas quantidades de informação a distâncias potencialmente maiores do que as alcançadas por tecnologias convencionais de curto alcance. Também está sendo considerada a utilização de uma arquitetura **Mesh**, na qual os próprios dispositivos podem retransmitir informações de outros nós da rede, ampliando as possibilidades de comunicação em ambientes com obstáculos.
+
+Essa abordagem, entretanto, exige testes específicos, pois paredes, estruturas metálicas, concreto, subsolos e a própria presença dos profissionais podem interferir na propagação dos sinais. É importante destacar que o LoRa será destinado à transmissão de telemetria, como dados dos sensores, localização e alertas, e não deverá substituir o rádio de comunicação por voz utilizado pela corporação. O rádio operacional deverá permanecer independente, garantindo que a comunicação verbal continue disponível mesmo diante de falhas no sistema de monitoramento.
+
+## 5. Localização em ambientes internos: UWB e IMU
+
+Um dos aspectos mais importantes da pesquisa é o desenvolvimento de um sistema de localização capaz de funcionar em ambientes internos, onde o GPS pode apresentar limitações ou simplesmente deixar de funcionar. Para isso, está sendo investigada a integração entre a tecnologia **UWB (Ultra-Wideband)** e as unidades de medição inercial.
+
+A tecnologia UWB permite calcular a distância entre dispositivos por meio da medição do tempo de propagação de sinais de rádio. Dessa maneira, duas pulseiras equipadas com módulos UWB compatíveis poderão medir a distância aproximada entre si, permitindo identificar quando integrantes de uma equipe estão se afastando. Entretanto, uma medição de distância entre dois dispositivos não fornece automaticamente a posição exata de nenhum deles. Para obter coordenadas em um ambiente, seria necessário combinar as medições UWB com referências de posição conhecida, como âncoras instaladas em locais estratégicos, ou desenvolver métodos de localização cooperativa entre os próprios dispositivos.
+
+Nesse contexto, a IMU poderá contribuir para estimar continuamente o deslocamento do bombeiro a partir de seus movimentos, enquanto as medições UWB seriam utilizadas para corrigir parte dos erros acumulados ao longo do tempo. Uma possibilidade estudada é utilizar um **filtro de Kalman estendido** para realizar a fusão dessas informações. Também foi considerada a utilização de âncoras UWB portáteis, posicionadas na entrada do edifício ou em pontos estratégicos da operação. Essa abordagem poderá permitir a construção de um mapa operacional com a posição estimada dos integrantes da equipe.
+
+Entretanto, a localização baseada apenas em sensores inerciais apresenta deriva acumulada, e o posicionamento de uma IMU no pulso pode gerar erros adicionais devido ao movimento natural do braço durante a caminhada. Além disso, paredes, estruturas metálicas e obstáculos podem prejudicar as medições UWB. Por isso, a precisão do sistema deverá ser avaliada experimentalmente antes de qualquer afirmação sobre sua capacidade de localização em operações reais.
+
+## 6. Mapa térmico colaborativo
+
+A integração entre localização e monitoramento ambiental também abre a possibilidade de desenvolver um **mapa térmico colaborativo**. Nesse conceito, cada bracelete registraria as condições ambientais observadas em sua região de atuação e enviaria essas informações à central. A partir da combinação dos dados de diferentes profissionais com suas posições estimadas, o software poderia representar visualmente as áreas que apresentam temperaturas mais elevadas ou alterações relevantes nas condições ambientais.
+
+O comandante poderia, assim, visualizar regiões que exigem maior atenção, identificar trajetos percorridos pelas equipes e acompanhar a exposição dos profissionais a determinadas condições. A mesma lógica poderia ser aplicada à análise do tempo de permanência em regiões específicas, à identificação de períodos sem movimentação e à observação de áreas nas quais a comunicação foi interrompida.
+
+É importante ressaltar que a qualidade desse mapa dependerá diretamente da precisão da localização e dos sensores ambientais, não sendo adequado apresentar como exata uma informação cuja confiabilidade não tenha sido comprovada.
+
+## 7. Software do comandante (software do CMDT)
+
+Todas essas informações deverão ser reunidas em um software destinado ao posto de comando, identificado neste projeto como o **software do comandante ou software do CMDT**. Esse programa representa uma parte fundamental da proposta, pois será responsável por transformar os dados transmitidos pelos braceletes em informações organizadas e compreensíveis para auxiliar na tomada de decisões.
+
+Em vez de obrigar o comandante a acompanhar individualmente diversos dispositivos ou interpretar uma grande quantidade de números isolados, o software deverá apresentar uma visão integrada da ocorrência, permitindo identificar rapidamente quais profissionais estão em condições normais, quais apresentam indicadores que merecem atenção e quais estão com informações indisponíveis ou necessitam de verificação prioritária. A intenção é que a central funcione como uma ferramenta de apoio ao **Sistema de Comando de Incidentes (SCI)**, contribuindo para a consciência situacional e para a organização das equipes durante a operação.
+
+A aplicação será desenvolvida inicialmente para computadores com **Windows e Linux**, priorizando uma arquitetura local e independente de conexão com a internet. Essa escolha busca permitir sua utilização em ambientes nos quais a conectividade externa seja inexistente ou pouco confiável.
+
+A linguagem **Python** foi selecionada para o desenvolvimento do software devido à sua versatilidade e à disponibilidade de bibliotecas voltadas à comunicação, processamento de dados, armazenamento e construção de interfaces gráficas. Para a interface visual, está prevista a utilização do **PySide6**, que permitirá desenvolver janelas, painéis, tabelas, gráficos e elementos interativos.
+
+A comunicação inicial entre o computador e o ESP32-S3 será realizada por conexão USB utilizando comunicação serial, com a biblioteca **PySerial**. O armazenamento dos registros será feito por meio do **SQLite**, um banco de dados local que dispensa a necessidade de um servidor externo. Para a apresentação de gráficos em tempo real, poderá ser utilizada a biblioteca **PyQtGraph**, especialmente para acompanhar a evolução de parâmetros como frequência cardíaca, temperatura e concentração de gases.
+
+### 7.1. Recepção e validação dos dados
+
+O funcionamento inicial do software será baseado na recepção de mensagens estruturadas em formato **JSON**, transmitidas pelo ESP32-S3 por meio da conexão serial. Cada mensagem deverá conter informações que permitam identificar o dispositivo responsável pelo envio, o momento da aquisição, a sequência da mensagem, os valores dos sensores e as condições de funcionamento dos componentes. Também deverão ser registrados dados como nível de bateria, qualidade das leituras e estado da comunicação.
+
+Essa organização é importante porque o sistema não deverá tratar todos os números recebidos como informações automaticamente confiáveis. Cada parâmetro precisará ter seu próprio indicador de validade, permitindo distinguir uma leitura real de uma medição ausente, atrasada ou comprometida por falha do sensor.
+
+Se, por exemplo, o sensor de frequência cardíaca deixar de funcionar, o software deverá indicar a indisponibilidade desse parâmetro sem descartar necessariamente as informações válidas de temperatura, movimento ou outros sensores.
+
+### 7.2. Organização modular do programa
+
+A estrutura interna do programa será organizada em módulos responsáveis por diferentes funções:
+
+- **Módulo de comunicação:** cuidará da identificação das portas seriais, conexão com os dispositivos, recepção das mensagens e tratamento de desconexões.
+- **Módulo de validação:** verificará a estrutura dos dados recebidos, a identificação dos equipamentos, a sequência das mensagens, os tipos de informação e os valores considerados plausíveis.
+- **Módulo de processamento:** ficará responsável por organizar as medições, acompanhar tendências, realizar correlações e processar as informações de localização.
+- **Módulo de alertas:** analisará as condições recebidas e registrará situações que exijam atenção.
+- **Módulo de armazenamento:** manterá o histórico de telemetria e eventos.
+- **Módulo de visualização:** apresentará as informações ao comandante por meio de painéis, gráficos, mapas e indicadores operacionais.
+
+Essa separação permitirá desenvolver e testar cada parte de maneira independente, facilitando futuras alterações e a integração de novos sensores.
+
+### 7.3. Interface de monitoramento
+
+A interface do software deverá oferecer diferentes formas de visualização. A tela principal apresentará uma visão geral da ocorrência, com a relação dos bombeiros conectados, seus respectivos estados e os principais indicadores monitorados.
+
+Uma segunda área será destinada ao mapa operacional, no qual poderão ser exibidas as posições estimadas dos profissionais, as áreas monitoradas e os registros ambientais. Também será disponibilizada uma ficha individual para cada bombeiro, permitindo consultar informações detalhadas, como frequência cardíaca, SpO₂, temperatura, movimentação, nível de bateria, dados do equipamento respiratório e histórico recente.
+
+Outra área será destinada aos alertas e eventos, organizando ocorrências como quedas detectadas, períodos prolongados de imobilidade, alterações ambientais, aproximação de limites definidos, perda de comunicação e falhas nos sensores. A intenção é que o comandante consiga alternar entre uma visão geral da equipe e a análise individual de cada profissional sem precisar utilizar ferramentas externas.
+
+### 7.4. Classificação dos estados operacionais
+
+Um dos princípios mais importantes da interface será a classificação do estado operacional dos dispositivos e dos profissionais. Inicialmente, estão sendo considerados os estados **Normal, Atenção, Prioritário e Indisponível**.
+
+- **Normal:** indicará que os dados disponíveis não apresentam condições que ultrapassem os critérios estabelecidos para gerar alertas.
+- **Atenção:** representará situações que exigem acompanhamento.
+- **Prioritário:** indicará condições que precisam de avaliação rápida pela equipe responsável.
+- **Indisponível:** será utilizado quando não houver informações suficientes ou confiáveis para avaliar determinada condição.
+
+Essa última classificação é particularmente importante, pois a ausência de dados não pode ser interpretada como ausência de perigo. Um bombeiro que perdeu comunicação com a central, por exemplo, não deverá continuar aparecendo como se estivesse em condições normais. Da mesma forma, uma falha de sensor deverá ser diferenciada de uma situação de risco efetivamente detectada.
+
+### 7.5. Análise de tendências e correlação de indicadores
+
+O processamento das informações deverá considerar não apenas os valores instantâneos, mas também sua evolução ao longo do tempo. O aumento progressivo da frequência cardíaca, a elevação da temperatura ambiental, a redução da pressão do cilindro e a diminuição da frequência de comunicação podem representar situações que merecem atenção quando analisadas em conjunto.
+
+A correlação entre esses indicadores poderá auxiliar na identificação de padrões que não seriam evidentes quando cada variável é observada isoladamente. Por exemplo, o software poderá identificar que determinado profissional está apresentando aumento contínuo da frequência cardíaca enquanto permanece em uma região de elevada temperatura ambiental. Em outra situação, poderá registrar uma queda detectada pela IMU acompanhada de ausência prolongada de movimentação e perda de comunicação. Esses cenários poderiam gerar alertas para que o comandante avalie a necessidade de verificar o profissional ou mobilizar apoio.
+
+Na fase inicial, a proposta é utilizar **regras transparentes e configuráveis**, em vez de depender de inteligência artificial ou de modelos de aprendizagem automática. Isso permitirá compreender por que determinado alerta foi gerado e quais informações contribuíram para a classificação.
+
+Os critérios e limites deverão ser definidos com base em referências técnicas, ensaios e orientação de profissionais especializados, não sendo adequado estabelecer valores arbitrários e apresentá-los como limites médicos ou operacionais oficiais. Em uma etapa futura, caso exista uma base de dados suficientemente confiável, poderá ser estudada a utilização de modelos estatísticos ou de aprendizagem de máquina para identificar padrões associados a situações de risco. Mesmo nesse cenário, qualquer modelo precisará passar por validação e não deverá substituir a avaliação humana.
+
+### 7.6. Confiabilidade da comunicação e armazenamento
+
+A confiabilidade da comunicação e do armazenamento também será uma preocupação central do software. Como o sistema poderá operar em ambientes com obstáculos e interferências, é necessário prever situações de perda temporária de conexão.
+
+Os dispositivos deverão ser capazes de continuar realizando suas funções locais mesmo quando não conseguirem transmitir informações à central. Sempre que possível, os registros poderão ser armazenados temporariamente no próprio equipamento e enviados posteriormente, em uma estratégia conhecida como **store-and-forward**.
+
+As mensagens deverão possuir identificação, registro temporal e numeração sequencial, permitindo detectar informações repetidas, atrasadas ou ausentes. Eventos prioritários deverão receber tratamento especial, com mecanismos de confirmação e retransmissão quando aplicáveis.
+
+Caso a localização deixe de ser atualizada, o software deverá apresentar a posição como desconhecida ou desatualizada, evitando exibir uma coordenada antiga como se representasse a posição atual do bombeiro.
+
+### 7.7. Segurança e proteção dos dados
+
+Além da comunicação, será necessário considerar a segurança dos dados e a proteção das informações pessoais dos profissionais. Como o sistema poderá registrar informações fisiológicas, localização e histórico operacional, seu acesso deverá ser controlado e as informações deverão ser protegidas contra alterações ou consultas não autorizadas.
+
+Dependendo da arquitetura de comunicação adotada, deverão ser investigados mecanismos de autenticação, criptografia, verificação de integridade e proteção contra a repetição de mensagens antigas. Também será necessário estabelecer critérios para o armazenamento, a retenção e o acesso aos registros, considerando que essas informações poderão revelar aspectos sensíveis da saúde e da atividade dos profissionais.
+
+## 8. Resistência física e térmica
+
+Outro desafio relevante é a resistência física e térmica do conjunto vestível. Os componentes eletrônicos convencionais não são necessariamente projetados para suportar as condições encontradas durante o combate a incêndios. A exposição ao calor, à umidade, à água, à poeira, a impactos e a vibrações pode comprometer tanto os sensores quanto os circuitos de processamento e comunicação.
+
+Uma das alternativas investigadas consiste em separar fisicamente os módulos: a eletrônica principal permaneceria em uma região protegida, enquanto os sensores responsáveis por analisar o ambiente seriam instalados em uma sonda ou compartimento apropriado, com ventilação e isolamento térmico.
+
+Essa solução também apresenta desafios, pois a posição do dispositivo pode afetar a qualidade das medições e a transmissão dos sinais de rádio. Por exemplo, instalar o bracelete sob a manga do traje pode proteger os circuitos, mas dificultar a exposição dos sensores ao ar ambiente e atenuar os sinais de comunicação. Instalá-lo externamente, por outro lado, pode aumentar a exposição direta ao calor. Portanto, o posicionamento definitivo dos componentes dependerá de estudos e ensaios específicos.
+
+## 9. Normas técnicas e requisitos de segurança
+
+A investigação das normas técnicas e dos requisitos de segurança também será indispensável para qualquer evolução do projeto. Entre as referências estudadas estão normas relacionadas aos equipamentos de proteção utilizados por bombeiros, à segurança intrínseca de equipamentos destinados a atmosferas potencialmente explosivas e aos graus de proteção de invólucros.
+
+A **NFPA 1970:2025**, por exemplo, é uma referência relacionada aos conjuntos de proteção e equipamentos associados, enquanto a **IEC 60079-11** trata de requisitos de segurança intrínseca em equipamentos elétricos destinados a atmosferas explosivas. A **IEC 60529** também é relevante para compreender os graus de proteção contra a entrada de água e poeira.
+
+No Brasil, será necessário aprofundar a investigação das normas ABNT aplicáveis, dos requisitos de certificação e da homologação dos dispositivos de radiofrequência junto à Anatel, conforme as tecnologias efetivamente utilizadas.
+
+A presença de um invólucro com proteção contra água e poeira, por exemplo, não significa que o equipamento esteja automaticamente preparado para exposição a altas temperaturas ou atmosferas perigosas. Da mesma forma, a utilização de componentes comerciais não comprova que o conjunto seja seguro para uso operacional.
+
+## 10. Etapas de desenvolvimento e validação
+
+O desenvolvimento deverá ocorrer de maneira gradual, começando pela construção e validação de um protótipo eletrônico básico.
+
+A primeira etapa será estabelecer a comunicação entre o ESP32-S3 e o software do comandante por meio de uma conexão USB e mensagens JSON. Antes de integrar todos os sensores, será necessário verificar se a aplicação consegue identificar o dispositivo, receber os dados, validar as mensagens, armazená-las e apresentá-las corretamente.
+
+Em seguida, os sensores poderão ser incorporados individualmente, permitindo avaliar sua precisão, estabilidade, consumo energético e comportamento em diferentes condições. A integração dos módulos UWB deverá ser desenvolvida paralelamente ou em uma etapa posterior, começando com duas unidades capazes de medir a distância entre si e apresentar os resultados no computador.
+
+Depois disso, poderão ser investigadas a localização cooperativa, a utilização de âncoras e a integração com os dados da IMU. Também deverão ser realizados testes de autonomia da bateria, alcance e confiabilidade da comunicação, resistência mecânica e comportamento térmico dos componentes.
+
+Os testes precisarão ser conduzidos em condições controladas, com instrumentos de referência e procedimentos que permitam comparar os resultados obtidos pelo protótipo. A avaliação deverá incluir situações de perda de comunicação, desconexão de sensores, leituras inválidas, bateria baixa, detecção de movimento, imobilidade e variações ambientais.
+
+Ensaios térmicos deverão ocorrer de maneira progressiva, utilizando equipamentos adequados e sem expor pessoas a condições perigosas. Também será necessário avaliar a possibilidade de interferência entre os módulos eletrônicos, o impacto da posição do bracelete na qualidade dos sinais e a estabilidade do sistema quando vários dispositivos estiverem transmitindo simultaneamente.
+
+A integração com equipamentos respiratórios comerciais deverá depender da identificação do modelo utilizado pela corporação parceira e da disponibilidade de interfaces autorizadas pelos fabricantes.
+
+## 11. Arquitetura geral da solução
+
+Dessa forma, o projeto propõe uma arquitetura na qual cada bombeiro utiliza um dispositivo vestível responsável pela aquisição e pelo processamento inicial de dados, enquanto uma infraestrutura de comunicação permite encaminhar essas informações ao posto de comando.
+
+Nesse posto, o software do CMDT organiza os dados, registra o histórico, acompanha tendências, processa indicadores e apresenta alertas em uma interface centralizada. A combinação entre sensores fisiológicos, ambientais, dados do equipamento respiratório, localização e comunicação poderá oferecer uma visão mais completa da situação de cada profissional e das condições da operação.
+
+A partir dessa integração, pretende-se investigar a possibilidade de identificar situações preocupantes antes que elas evoluam para eventos mais graves, facilitar a localização de profissionais que necessitem de assistência, acompanhar a exposição ambiental e fornecer informações que contribuam para decisões relacionadas à movimentação e à segurança das equipes.
+
+## 12. Limitações e caráter complementar do projeto
+
+É importante destacar que o sistema ainda se encontra em fase de pesquisa, concepção e desenvolvimento. As tecnologias e os componentes apresentados representam possibilidades técnicas que precisam ser selecionadas, integradas e avaliadas experimentalmente. Ainda não existe validação do conjunto em operações reais de combate a incêndios, e os sensores comerciais estudados possuem limitações que precisam ser consideradas na arquitetura definitiva.
+
+O dispositivo também não pretende substituir os equipamentos de proteção individual, os equipamentos de respiração autônoma, os sistemas de alarme já existentes, os rádios operacionais ou os procedimentos estabelecidos pelas corporações. Sua finalidade é atuar como uma ferramenta complementar de monitoramento e apoio à decisão, fornecendo ao comandante informações que atualmente podem estar dispersas em diferentes equipamentos.
+
+## 13. Considerações finais e questão norteadora
+
+Em síntese, a proposta busca transformar um conjunto de tecnologias de sensoriamento, processamento eletrônico, comunicação sem fio e análise de dados em uma plataforma integrada de monitoramento para bombeiros. Seu principal diferencial conceitual está na correlação entre as condições do ambiente, o estado fisiológico do profissional, as informações do equipamento de proteção e sua localização operacional.
+
+Ao reunir esses elementos em um único sistema, pretende-se ampliar a capacidade de acompanhamento das equipes e oferecer ao comando uma visão mais abrangente e organizada do cenário de emergência.
+
+A pergunta que orienta o desenvolvimento permanece:
+
+> **É possível estimar o risco operacional de um bombeiro em tempo real por meio da integração e correlação de dados ambientais, fisiológicos e dos equipamentos de proteção?**
+
+É a partir dessa questão que serão conduzidas as próximas etapas de pesquisa, desenvolvimento eletrônico, programação, integração e validação experimental do projeto.
